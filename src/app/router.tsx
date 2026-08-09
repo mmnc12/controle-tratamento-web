@@ -1,17 +1,21 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter } from 'react-router-dom';
 
-import { ROUTES } from "../config/routes";
-import MainLayout from "../layouts/MainLayout";
-import DashboardPage from "../features/dashboard/pages/DashboardPage";
+import MainLayout from '../layouts/MainLayout';
+import DashboardPage from '../features/dashboard/pages/DashboardPage';
+import RotinaPage from '../features/rotina/pages/RotinaPage';
 
 const router = createBrowserRouter([
   {
-    path: ROUTES.dashboard,
+    path: '/',
     element: <MainLayout />,
     children: [
       {
         index: true,
         element: <DashboardPage />,
+      },
+      {
+        path: 'rotinas',
+        element: <RotinaPage />,
       },
     ],
   },
