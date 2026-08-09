@@ -1,12 +1,12 @@
 import {
   Alert,
   CircularProgress,
-  Paper,
   Stack,
   Typography,
 } from '@mui/material';
 
 import { useRotinas } from '../../../hooks/useRotinas';
+import RotinaTable from '../components/RotinaTable';
 
 export default function RotinaPage() {
   const { data: rotinas, isLoading, isError } = useRotinas();
@@ -34,22 +34,18 @@ export default function RotinaPage() {
   }
 
   return (
-    <Stack spacing={3}>
-      <div>
-        <Typography variant="h4" component="h1">
-          Rotinas
-        </Typography>
+  <Stack spacing={3}>
+    <div>
+      <Typography variant="h4" component="h1">
+        Rotinas
+      </Typography>
 
-        <Typography variant="body2" color="text.secondary">
-          Gerenciamento das rotinas de tratamento.
-        </Typography>
-      </div>
+      <Typography variant="body2" color="text.secondary">
+        Gerenciamento das rotinas de tratamento.
+      </Typography>
+    </div>
 
-      <Paper sx={{ p: 3 }}>
-        <Typography variant="body1">
-          Total de rotinas: {rotinas?.length ?? 0}
-        </Typography>
-      </Paper>
-    </Stack>
-  );
+    <RotinaTable rotinas={rotinas ?? []} />
+  </Stack>
+);
 }
