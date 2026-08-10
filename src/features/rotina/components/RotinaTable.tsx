@@ -130,12 +130,6 @@ const columns: GridColDef<Rotina>[] = [
         valueGetter: (_, row) => formatDate(row.data_tratamento),
     },
     {
-        field: 'data_revisao',
-        headerName: 'Data Revisão',
-        width: 130,
-        valueGetter: (_, row) => formatDate(row.data_revisao),
-    },
-    {
         field: 'revisao',
         headerName: 'Revisão',
         width: 110,
